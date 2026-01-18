@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DCF Startup Valuation | Professional Financial Analysis</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0f172a;
+            --secondary: #1e293b;
+            --tertiary: #334155;
+            --accent: #0ea5e9;
+            --accent-alt: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text: #f1f5f9;
+            --text-muted: #cbd5e1;
+            --border: #475569;
+            --bg-panel: rgba(30, 41, 59, 0.7);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1a1f2e 100%);
+            background-attachment: fixed;
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 40px 20px;
+            border-bottom: 1px solid var(--border);
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-alt));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .badges {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--success);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .grid.two-col {
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+        }
+
+        .grid.full {
+            grid-template-columns: 1fr;
+        }
+
+        /* PANEL */
+        .panel {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fadeIn 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .panel:hover {
+            border-color: var(--accent);
+            background: rgba(30, 41, 59, 0.85);
+            transform: translateY(-4px);
+        }
+
+        .panel.highlight {
+            border: 2px solid var(--accent);
+            background: rgba(14, 165, 233, 0.05);
+        }
+
+        .panel-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .panel-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        /* FORM */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="number"],
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 12px;
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        input[type="number"]:focus,
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+            background: var(--tertiary);
+        }
+
+        select {
+            appearance: none;
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%230ea5e9' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 36px;
+        }
+
+        /* BUTTONS */
+        button {
+            padding: 12px 24px;
+            background: var(--accent);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        button:hover {
+            background: var(--accent-alt);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(14, 165, 233, 0.3);
+        }
+
+        button.full {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        /* RESULTS */
+        .result-value {
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 16px 0;
+            word-break: break-word;
+        }
+
+        .result-label {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .result-item {
+            padding: 16px;
+            background: rgba(14, 165, 233, 0.05);
+            border-left: 4px solid var(--accent);
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        .result-item.success {
+            border-left-color: var(--success);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .result-item.warning {
+            border-left-color: var(--warning);
+            background: rgba(245, 158, 11, 0.05);
+        }
+
+        /* TABLE */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 8px;
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th {
+            text-align: left;
+            padding: 12px;
+            background: var(--secondary);
+            border-bottom: 2px solid var(--border);
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.75rem;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td input {
+            width: 100%;
+            padding: 6px;
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--text);
+            font-size: 0.85rem;
+        }
+
+        tr:hover {
+            background: rgba(14, 165, 233, 0.05);
+        }
+
+        /* TABS */
+        .tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 14px 20px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .tab:hover {
+            color: var(--text);
+        }
+
+        .tab.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* CHARTS */
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 20px 0;
+            background: rgba(14, 165, 233, 0.02);
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .chart-container.large {
+            height: 400px;
+        }
+
+        /* SECTION */
+        .section {
+            margin-bottom: 60px;
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 30px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--border);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* EXPLANATION */
+        .explanation {
+            background: rgba(6, 182, 212, 0.08);
+            border-left: 3px solid var(--accent-alt);
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 12px;
+            line-height: 1.5;
+        }
+
+        .explanation strong {
+            color: var(--accent-alt);
+        }
+
+        /* FOOTER */
+        .footer {
+            margin-top: 80px;
+            padding: 40px 20px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .footer a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .footer a:hover {
+            color: var(--accent-alt);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .grid,
+            .grid.two-col {
+                grid-template-columns: 1fr;
+            }
+
+            .result-value {
+                font-size: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.3rem;
+            }
+
+            table {
+                font-size: 0.8rem;
+            }
+
+            td {
+                padding: 8px;
+            }
+
+            td input {
+                padding: 4px;
+            }
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--secondary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        .two-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .two-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>DCF Valuation</h1>
+            <p>Discounted Cash Flow Analysis for Startup Valuations</p>
+            <p style="font-size: 0.95rem; margin-bottom: 16px; color: var(--accent); font-weight: 600;">
+                Built with ❤️ by <a href="https://www.linkedin.com/in/matteomoccia/" target="_blank" style="color: var(--accent); text-decoration: none; font-weight: 700; border-bottom: 2px solid var(--accent); padding-bottom: 2px; transition: all 0.2s ease;" onmouseover="this.style.color='var(--accent-alt)'; this.style.borderBottomColor='var(--accent-alt)'" onmouseout="this.style.color='var(--accent)'; this.style.borderBottomColor='var(--accent)'">Matteo Moccia</a>
+            </p>
+            <div class="badges">
+                <span class="badge">✓ Professional Grade</span>
+                <span class="badge">3 DCF Methods</span>
+                <span class="badge">Custom Inputs</span>
+                <span class="badge">Real-time Charts</span>
+            </div>
+        </div>
+
+        <!-- SECTION 1: BASIC PARAMETERS -->
+        <div class="section">
+            <h2 class="section-title">1. Setup & Parameters</h2>
+
+            <div class="grid">
+                <!-- Company Info -->
+                <div class="panel">
+                    <h3 class="panel-title">📋 Company Details</h3>
+
+                    <div class="form-group">
+                        <label>Company Name</label>
+                        <input type="text" id="companyName" value="My Startup" placeholder="e.g., TechVision Inc.">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Development Phase</label>
+                        <select id="devPhase">
+                            <option value="seed">Seed/Development</option>
+                            <option value="startup" selected>Start-up</option>
+                            <option value="early">Early Growth</option>
+                            <option value="expansion">Expansion</option>
+                            <option value="maturity">Maturity</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Forecast Period (Years)</label>
+                        <input type="number" id="horizon" value="5" min="3" max="10">
+                    </div>
+
+                    <div class="explanation">
+                        <strong>Development Phase:</strong> Risk premium adjusts based on startup maturity level.
+                    </div>
+                </div>
+
+                <!-- CAPM Parameters -->
+                <div class="panel">
+                    <h3 class="panel-title">📈 CAPM Inputs</h3>
+
+                    <div class="form-group">
+                        <label>Risk-Free Rate (%)</label>
+                        <input type="number" id="rf" value="3.0" step="0.1" min="0" max="10">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Market Risk Premium (%)</label>
+                        <input type="number" id="mrp" value="6.0" step="0.1" min="1" max="15">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Beta (Unlevered)</label>
+                        <input type="number" id="beta" value="1.2" step="0.1" min="0.5" max="3">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Execution Risk / Alpha (%)</label>
+                        <input type="number" id="alpha" value="5" step="0.5" min="0" max="15">
+                    </div>
+                </div>
+
+                <!-- Financial Parameters -->
+                <div class="panel">
+                    <h3 class="panel-title">💰 Financial Setup</h3>
+
+                    <div class="form-group">
+                        <label>Tax Rate (%)</label>
+                        <select id="taxRate">
+                            <option value="24">IRES Only (24%)</option>
+                            <option value="27.9" selected>IRES + IRAP (27.9%) - Italy</option>
+                            <option value="custom">Custom</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Terminal Growth Rate (%)</label>
+                        <input type="number" id="terminalGrowth" value="2.5" step="0.1" min="0" max="10">
+                    </div>
+
+                    <div class="form-group">
+                        <label>D/E Ratio Target (%)</label>
+                        <input type="number" id="deRatio" value="10" step="1" min="0" max="50">
+                    </div>
+
+                    <div class="explanation">
+                        <strong>Tax Rate:</strong> Italy standard = 24% IRES + 3.5% IRAP = 27.9%
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: FINANCIAL PROJECTIONS INPUT -->
+        <div class="section">
+            <h2 class="section-title">2. Financial Projections - Edit & Customize</h2>
+
+            <div class="panel full">
+                <h3 class="panel-title">📊 5-Year Financial Projections</h3>
+                <p class="panel-subtitle">Edit all fields to customize your projections</p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Revenue (€k)</th>
+                                <th>EBITDA %</th>
+                                <th>Depreciation %</th>
+                                <th>Capex (€k)</th>
+                                <th>Δ WC (€k)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projectionInputTable">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="explanation" style="margin-top: 20px;">
+                    <strong>How to use:</strong> Click on any cell to edit values. All calculations update in real-time as you type. EBITDA % can be negative (startup loss phase). Working Capital changes (Δ WC) are negative when cash is tied up.
+                </div>
+
+                <button onclick="calculateAll()" class="full">Update & Calculate All Methods</button>
+            </div>
+        </div>
+
+        <!-- SECTION 3: VALUATION RESULTS -->
+        <div class="section">
+            <h2 class="section-title">3. DCF Valuation Methods</h2>
+
+            <!-- TABS -->
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab(event, 'radr')">RADR</button>
+                <button class="tab" onclick="switchTab(event, 'ceq')">CEQ</button>
+                <button class="tab" onclick="switchTab(event, 'survival')">Survival Rate</button>
+            </div>
+
+            <!-- TAB 1: RADR -->
+            <div id="radr" class="tab-content active">
+                <div class="grid two-col">
+                    <div class="panel">
+                        <h3 class="panel-title">📊 RADR Method</h3>
+
+                        <div class="result-item">
+                            <div class="result-label">Ke (CAPM Base)</div>
+                            <div class="result-value" id="radrKeBase">14.5%</div>
+                        </div>
+
+                        <div class="result-item warning">
+                            <div class="result-label">Stage Adjustment</div>
+                            <div class="result-value" id="radrAdjFactor">1.27x</div>
+                        </div>
+
+                        <div class="result-item success">
+                            <div class="result-label">Final Ke (RADR)</div>
+                            <div class="result-value" id="radrKeFinal">18.4%</div>
+                        </div>
+
+                        <button class="full" onclick="calculateRADR()">Calculate RADR</button>
+                    </div>
+
+                    <div class="panel">
+                        <h3 class="panel-title">💹 RADR Results</h3>
+
+                        <div class="result-item success">
+                            <div class="result-label">PV Explicit Period</div>
+                            <div class="result-value" id="radrPVExplicit">€0</div>
+                        </div>
+
+                        <div class="result-item success">
+                            <div class="result-label">Terminal Value (PV)</div>
+                            <div class="result-value" id="radrTV">€0</div>
+                        </div>
+
+                        <div class="result-item highlight success">
+                            <div class="result-label">Enterprise Value</div>
+                            <div class="result-value" id="radrEV">€0</div>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="radrChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-wrapper mt-20" style="margin-top: 20px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>FCF (€k)</th>
+                                <th>Discount Factor</th>
+                                <th>PV (€k)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="radrTable">
+                            <!-- Populated -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 2: CEQ -->
+            <div id="ceq" class="tab-content">
+                <div class="grid two-col">
+                    <div class="panel">
+                        <h3 class="panel-title">🎯 CEQ Method</h3>
+
+                        <div class="explanation" style="margin-bottom: 20px;">
+                            Converts uncertain cash flows to "certain equivalent" using risk factors. Higher reduction early, decreasing over time.
+                        </div>
+
+                        <div class="result-item">
+                            <div class="result-label">Risk-Free Rate (for discounting)</div>
+                            <div class="result-value" id="ceqRf">3.0%</div>
+                        </div>
+
+                        <button class="full" onclick="calculateCEQ()">Calculate CEQ</button>
+                    </div>
+
+                    <div class="panel">
+                        <h3 class="panel-title">💹 CEQ Results</h3>
+
+                        <div class="result-item success">
+                            <div class="result-label">PV Explicit Period</div>
+                            <div class="result-value" id="ceqPVExplicit">€0</div>
+                        </div>
+
+                        <div class="result-item success">
+                            <div class="result-label">Terminal Value (PV)</div>
+                            <div class="result-value" id="ceqTV">€0</div>
+                        </div>
+
+                        <div class="result-item highlight success">
+                            <div class="result-label">Enterprise Value</div>
+                            <div class="result-value" id="ceqEV">€0</div>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="ceqChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-wrapper" style="margin-top: 20px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Risk Factor</th>
+                                <th>CF_CEQ (€k)</th>
+                                <th>PV @ Rf (€k)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ceqTable">
+                            <!-- Populated -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 3: SURVIVAL RATE -->
+            <div id="survival" class="tab-content">
+                <div class="grid two-col">
+                    <div class="panel">
+                        <h3 class="panel-title">📉 Survival Rate Method</h3>
+
+                        <div class="explanation" style="margin-bottom: 20px;">
+                            Weights cash flows by startup survival probability. Historical empirical data showing decreasing survival rates over time.
+                        </div>
+
+                        <div class="result-item warning">
+                            <div class="result-label">Average Survival (Y1-Y5)</div>
+                            <div class="result-value" id="srAvgSurvival">63%</div>
+                        </div>
+
+                        <button class="full" onclick="calculateSurvival()">Calculate Survival</button>
+                    </div>
+
+                    <div class="panel">
+                        <h3 class="panel-title">💹 Survival Rate Results</h3>
+
+                        <div class="result-item success">
+                            <div class="result-label">PV Explicit Period</div>
+                            <div class="result-value" id="srPVExplicit">€0</div>
+                        </div>
+
+                        <div class="result-item success">
+                            <div class="result-label">Terminal Value (PV)</div>
+                            <div class="result-value" id="srTV">€0</div>
+                        </div>
+
+                        <div class="result-item highlight success">
+                            <div class="result-label">Enterprise Value</div>
+                            <div class="result-value" id="srEV">€0</div>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="srChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-wrapper" style="margin-top: 20px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Survival %</th>
+                                <th>Adj. FCF (€k)</th>
+                                <th>PV (€k)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="srTable">
+                            <!-- Populated -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4: COMPARISON & SUMMARY -->
+        <div class="section">
+            <h2 class="section-title">4. Methods Comparison & Deal Terms</h2>
+
+            <div class="grid two-col">
+                <!-- Comparison -->
+                <div class="panel">
+                    <h3 class="panel-title">📊 Valuation Methods</h3>
+                    <div class="chart-container large">
+                        <canvas id="comparisonChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Summary Table -->
+                <div class="panel">
+                    <h3 class="panel-title">📋 Summary Table</h3>
+
+                    <div style="font-size: 0.9rem;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; background: var(--secondary); border-radius: 6px; margin-bottom: 12px;">
+                            <strong style="color: var(--accent);">Method</strong>
+                            <strong style="color: var(--accent);">Enterprise Value</strong>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; border-bottom: 1px solid var(--border);">
+                            <div>RADR</div>
+                            <div id="summaryRADR" style="font-family: monospace;">€0</div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; border-bottom: 1px solid var(--border);">
+                            <div>CEQ</div>
+                            <div id="summaryCEQ" style="font-family: monospace;">€0</div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; border-bottom: 1px solid var(--border);">
+                            <div>Survival Rate</div>
+                            <div id="summarySR" style="font-family: monospace;">€0</div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; background: rgba(14, 165, 233, 0.15); border-radius: 6px; margin-top: 12px;">
+                            <strong style="color: var(--accent);">WEIGHTED AVG (Pre-Money)</strong>
+                            <div id="preMoneyVal" style="font-family: monospace; color: var(--accent); font-weight: bold;">€0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <p><strong>DCF Valuation Dashboard</strong> | Professional Financial Analysis Tool</p>
+            <p style="margin-top: 8px; font-size: 0.8rem;">
+                <strong>Built by <a href="https://www.linkedin.com/in/matteomoccia/" target="_blank" style="color: var(--accent); text-decoration: none;">Matteo Moccia</a></strong>
+            </p>
+            <p style="margin-top: 8px; font-size: 0.8rem;">
+                <strong>Disclaimer:</strong> This tool is for educational and analysis purposes. Valuations are estimates based on assumptions and may differ significantly from actual market valuations. Consult with financial advisors before making investment decisions.
+            </p>
+            <p style="margin-top: 12px; color: var(--success);">
+                ✓ Updated: January 2026 | Professional Grade DCF Analysis
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // DATA MANAGEMENT
+        // ============================================================
+
+        const STAGE_MULTIPLIERS = {
+            seed: 4,
+            startup: 3,
+            early: 2,
+            expansion: 1,
+            maturity: 0
+        };
+
+        const SURVIVAL_RATES = [0.824, 0.698, 0.582, 0.511, 0.467];
+
+        let projectionData = {
+            revenues: [500, 2000, 15000, 20000, 50000],
+            ebitdaMargins: [-0.05, 0, 0.08, 0.18, 0.28],
+            depreciations: [0.066, 0.025, 0.004, 0.0025, 0.001],
+            capex: [100, 50, 50, 50, 50],
+            wc: [-50, 100, -350, 200, 500]
+        };
+
+        let results = {};
+        let charts = {};
+
+        // ============================================================
+        // INITIALIZE
+        // ============================================================
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initProjectionInputTable();
+            updateFormulaDisplay();
+            setTimeout(() => {
+                calculateAll();
+            }, 300);
+        });
+
+        // ============================================================
+        // PROJECTION TABLE INPUT
+        // ============================================================
+
+        function initProjectionInputTable() {
+            const table = document.getElementById('projectionInputTable');
+            table.innerHTML = '';
+
+            for (let i = 0; i < 5; i++) {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>Year ${i + 1}</strong></td>
+                    <td><input type="number" class="rev-input" data-year="${i}" value="${projectionData.revenues[i]}" step="100" onchange="updateProjection(${i}, 'rev', this.value)"></td>
+                    <td><input type="number" class="ebitda-input" data-year="${i}" value="${(projectionData.ebitdaMargins[i] * 100).toFixed(1)}" step="0.1" min="-100" max="100" onchange="updateProjection(${i}, 'ebitda', this.value / 100)"></td>
+                    <td><input type="number" class="depr-input" data-year="${i}" value="${(projectionData.depreciations[i] * 100).toFixed(2)}" step="0.01" onchange="updateProjection(${i}, 'depr', this.value / 100)"></td>
+                    <td><input type="number" class="capex-input" data-year="${i}" value="${projectionData.capex[i]}" step="10" onchange="updateProjection(${i}, 'capex', this.value)"></td>
+                    <td><input type="number" class="wc-input" data-year="${i}" value="${projectionData.wc[i]}" step="10" onchange="updateProjection(${i}, 'wc', this.value)"></td>
+                `;
+                table.appendChild(row);
+            }
+        }
+
+        function updateProjection(year, type, value) {
+            const numValue = parseFloat(value);
+            switch (type) {
+                case 'rev':
+                    projectionData.revenues[year] = numValue;
+                    break;
+                case 'ebitda':
+                    projectionData.ebitdaMargins[year] = numValue;
+                    break;
+                case 'depr':
+                    projectionData.depreciations[year] = numValue;
+                    break;
+                case 'capex':
+                    projectionData.capex[year] = numValue;
+                    break;
+                case 'wc':
+                    projectionData.wc[year] = numValue;
+                    break;
+            }
+        }
+
+        // ============================================================
+        // CALCULATION ENGINES
+        // ============================================================
+
+        function calculateKe() {
+            const rf = parseFloat(document.getElementById('rf').value) / 100;
+            const mrp = parseFloat(document.getElementById('mrp').value) / 100;
+            const beta = parseFloat(document.getElementById('beta').value);
+            const alpha = parseFloat(document.getElementById('alpha').value) / 100;
+
+            const keBase = rf + (beta * mrp);
+            const keFinal = keBase + alpha;
+
+            return { rf, keBase, keFinal, alpha };
+        }
+
+        function getAdjustedKe() {
+            const { keFinal } = calculateKe();
+            const phase = document.getElementById('devPhase').value;
+            const n = STAGE_MULTIPLIERS[phase];
+            const keAdjusted = keFinal * (1 + n * keFinal);
+
+            return { keFinal, keAdjusted, n };
+        }
+
+        function calculateFCF(yearIndex) {
+            const tax = parseFloat(document.getElementById('taxRate').value) / 100;
+            const revenue = projectionData.revenues[yearIndex];
+            const ebitdaMargin = projectionData.ebitdaMargins[yearIndex];
+            const ebitda = revenue * ebitdaMargin;
+            const ebit = Math.max(0, ebitda);
+            const nopat = ebit * (1 - tax);
+
+            const depreciation = revenue * projectionData.depreciations[yearIndex];
+            const capex = projectionData.capex[yearIndex];
+            const deltaWc = projectionData.wc[yearIndex];
+
+            const fcf = nopat + depreciation - capex - deltaWc;
+            return fcf;
+        }
+
+        function updateFormulaDisplay() {
+            const { keBase, keFinal, alpha } = calculateKe();
+            const { keAdjusted, n } = getAdjustedKe();
+
+            document.getElementById('radrKeBase').textContent = (keBase * 100).toFixed(2) + '%';
+            document.getElementById('radrAdjFactor').textContent = (1 + n * keFinal).toFixed(3) + 'x';
+            document.getElementById('radrKeFinal').textContent = (keAdjusted * 100).toFixed(2) + '%';
+            document.getElementById('ceqRf').textContent = (parseFloat(document.getElementById('rf').value)).toFixed(1) + '%';
+        }
+
+        // ============================================================
+        // RADR CALCULATION
+        // ============================================================
+
+        function calculateRADR() {
+            const { keAdjusted } = getAdjustedKe();
+            const tg = parseFloat(document.getElementById('terminalGrowth').value) / 100;
+            const horizon = parseInt(document.getElementById('horizon').value);
+
+            let pvExplicit = 0;
+            let fcfValues = [];
+            let tableHTML = '';
+
+            for (let i = 0; i < horizon; i++) {
+                const fcf = calculateFCF(i);
+                const df = Math.pow(1 + keAdjusted, i + 1);
+                const pv = fcf / df;
+
+                fcfValues.push(fcf);
+                pvExplicit += pv;
+
+                tableHTML += `
+                    <tr>
+                        <td><strong>Year ${i + 1}</strong></td>
+                        <td>${fcf.toFixed(0)}</td>
+                        <td>${df.toFixed(4)}</td>
+                        <td>${pv.toFixed(0)}</td>
+                    </tr>
+                `;
+            }
+
+            const fcfTerminal = calculateFCF(horizon - 1) * (1 + tg);
+            const terminalValue = fcfTerminal / (keAdjusted - tg);
+            const pvTerminal = terminalValue / Math.pow(1 + keAdjusted, horizon);
+            const ev = pvExplicit + pvTerminal;
+
+            document.getElementById('radrTable').innerHTML = tableHTML;
+            document.getElementById('radrPVExplicit').textContent = '€' + Math.round(pvExplicit).toLocaleString() + 'k';
+            document.getElementById('radrTV').textContent = '€' + Math.round(pvTerminal).toLocaleString() + 'k';
+            document.getElementById('radrEV').textContent = '€' + Math.round(ev).toLocaleString() + 'k';
+
+            results.radr = ev;
+            updateChart('radr', fcfValues, fcfValues);
+            updateComparison();
+
+            return ev;
+        }
+
+        // ============================================================
+        // CEQ CALCULATION
+        // ============================================================
+
+        function calculateCEQ() {
+            const rf = parseFloat(document.getElementById('rf').value) / 100;
+            const tg = parseFloat(document.getElementById('terminalGrowth').value) / 100;
+            const horizon = parseInt(document.getElementById('horizon').value);
+
+            const riskFactors = [0.35, 0.30, 0.25, 0.20, 0.15];
+            let pvExplicit = 0;
+            let ceqValues = [];
+            let tableHTML = '';
+
+            for (let i = 0; i < horizon; i++) {
+                const ecf = calculateFCF(i);
+                const ceq = ecf * (1 - riskFactors[i]);
+                const df = Math.pow(1 + rf, i + 1);
+                const pv = ceq / df;
+
+                ceqValues.push(ceq);
+                pvExplicit += pv;
+
+                tableHTML += `
+                    <tr>
+                        <td><strong>Year ${i + 1}</strong></td>
+                        <td>${(riskFactors[i] * 100).toFixed(0)}%</td>
+                        <td>${ceq.toFixed(0)}</td>
+                        <td>${pv.toFixed(0)}</td>
+                    </tr>
+                `;
+            }
+
+            const fcfTerminal = calculateFCF(horizon - 1) * (1 + tg);
+            const ceqTerminal = fcfTerminal * (1 - riskFactors[horizon - 1]);
+            const terminalValue = ceqTerminal / (rf - tg);
+            const pvTerminal = terminalValue / Math.pow(1 + rf, horizon);
+            const ev = pvExplicit + pvTerminal;
+
+            document.getElementById('ceqTable').innerHTML = tableHTML;
+            document.getElementById('ceqPVExplicit').textContent = '€' + Math.round(pvExplicit).toLocaleString() + 'k';
+            document.getElementById('ceqTV').textContent = '€' + Math.round(pvTerminal).toLocaleString() + 'k';
+            document.getElementById('ceqEV').textContent = '€' + Math.round(ev).toLocaleString() + 'k';
+
+            results.ceq = ev;
+            updateChart('ceq', ceqValues, ceqValues);
+            updateComparison();
+
+            return ev;
+        }
+
+        // ============================================================
+        // SURVIVAL RATE CALCULATION
+        // ============================================================
+
+        function calculateSurvival() {
+            const { keAdjusted } = getAdjustedKe();
+            const tg = parseFloat(document.getElementById('terminalGrowth').value) / 100;
+            const horizon = parseInt(document.getElementById('horizon').value);
+
+            let pvExplicit = 0;
+            let adjustedFcfValues = [];
+            let tableHTML = '';
+
+            const avgSurvival = SURVIVAL_RATES.slice(0, horizon).reduce((a, b) => a + b, 0) / horizon;
+            document.getElementById('srAvgSurvival').textContent = (avgSurvival * 100).toFixed(1) + '%';
+
+            for (let i = 0; i < horizon; i++) {
+                const fcf = calculateFCF(i);
+                const sr = SURVIVAL_RATES[i];
+                const adjustedFcf = fcf * sr;
+                const df = Math.pow(1 + keAdjusted, i + 1);
+                const pv = adjustedFcf / df;
+
+                adjustedFcfValues.push(adjustedFcf);
+                pvExplicit += pv;
+
+                tableHTML += `
+                    <tr>
+                        <td><strong>Year ${i + 1}</strong></td>
+                        <td>${(sr * 100).toFixed(1)}%</td>
+                        <td>${adjustedFcf.toFixed(0)}</td>
+                        <td>${pv.toFixed(0)}</td>
+                    </tr>
+                `;
+            }
+
+            const fcfTerminal = calculateFCF(horizon - 1) * (1 + tg);
+            const adjustedTerminal = fcfTerminal * SURVIVAL_RATES[horizon - 1];
+            const terminalValue = adjustedTerminal / (keAdjusted - tg);
+            const pvTerminal = terminalValue / Math.pow(1 + keAdjusted, horizon);
+            const ev = pvExplicit + pvTerminal;
+
+            document.getElementById('srTable').innerHTML = tableHTML;
+            document.getElementById('srPVExplicit').textContent = '€' + Math.round(pvExplicit).toLocaleString() + 'k';
+            document.getElementById('srTV').textContent = '€' + Math.round(pvTerminal).toLocaleString() + 'k';
+            document.getElementById('srEV').textContent = '€' + Math.round(ev).toLocaleString() + 'k';
+
+            results.sr = ev;
+            updateChart('sr', adjustedFcfValues, adjustedFcfValues);
+            updateComparison();
+
+            return ev;
+        }
+
+        // ============================================================
+        // CHART MANAGEMENT
+        // ============================================================
+
+        function updateChart(method, data1, data2) {
+            const canvas = document.getElementById(method + 'Chart');
+            if (!canvas) return;
+
+            if (charts[method]) {
+                charts[method].destroy();
+            }
+
+            const ctx = canvas.getContext('2d');
+            const labels = Array.from({length: data1.length}, (_, i) => `Year ${i + 1}`);
+
+            charts[method] = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Free Cash Flow',
+                            data: data1,
+                            backgroundColor: 'rgba(14, 165, 233, 0.6)',
+                            borderColor: 'rgba(14, 165, 233, 1)',
+                            borderWidth: 2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            labels: {
+                                color: '#cbd5e1',
+                                font: { size: 11 }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            grid: { color: 'rgba(71, 85, 105, 0.3)' },
+                            ticks: { color: '#cbd5e1' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#cbd5e1' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateComparison() {
+            const radr = results.radr || 0;
+            const ceq = results.ceq || 0;
+            const sr = results.sr || 0;
+
+            const weights = { radr: 0.33, ceq: 0.33, sr: 0.34 };
+            const preMoneyVal = (radr * weights.radr) + (ceq * weights.ceq) + (sr * weights.sr);
+
+            document.getElementById('summaryRADR').textContent = '€' + Math.round(radr).toLocaleString() + 'k';
+            document.getElementById('summaryCEQ').textContent = '€' + Math.round(ceq).toLocaleString() + 'k';
+            document.getElementById('summarySR').textContent = '€' + Math.round(sr).toLocaleString() + 'k';
+            document.getElementById('preMoneyVal').textContent = '€' + Math.round(preMoneyVal).toLocaleString() + 'k';
+
+            updateComparisonChart([radr, ceq, sr]);
+        }
+
+        function updateComparisonChart(values) {
+            const canvas = document.getElementById('comparisonChart');
+            if (!canvas) return;
+
+            if (charts.comparison) {
+                charts.comparison.destroy();
+            }
+
+            const ctx = canvas.getContext('2d');
+            charts.comparison = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['RADR', 'CEQ', 'Survival Rate'],
+                    datasets: [
+                        {
+                            label: 'Enterprise Value',
+                            data: values,
+                            backgroundColor: ['rgba(14, 165, 233, 0.7)', 'rgba(6, 182, 212, 0.7)', 'rgba(16, 185, 129, 0.7)'],
+                            borderColor: ['#0ea5e9', '#06b6d4', '#10b981'],
+                            borderWidth: 2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: 'rgba(71, 85, 105, 0.3)' },
+                            ticks: { color: '#cbd5e1' }
+                        },
+                        y: {
+                            grid: { display: false },
+                            ticks: { color: '#cbd5e1' }
+                        }
+                    }
+                }
+            });
+        }
+
+        // ============================================================
+        // CALCULATE ALL
+        // ============================================================
+
+        function calculateAll() {
+            updateFormulaDisplay();
+            calculateRADR();
+            calculateCEQ();
+            calculateSurvival();
+        }
+
+        // ============================================================
+        // UI HELPERS
+        // ============================================================
+
+        function switchTab(evt, tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        // ============================================================
+        // EVENT LISTENERS
+        // ============================================================
+
+        document.getElementById('rf').addEventListener('change', () => {
+            updateFormulaDisplay();
+            calculateAll();
+        });
+
+        document.getElementById('mrp').addEventListener('change', () => {
+            updateFormulaDisplay();
+            calculateAll();
+        });
+
+        document.getElementById('beta').addEventListener('change', () => {
+            updateFormulaDisplay();
+            calculateAll();
+        });
+
+        document.getElementById('alpha').addEventListener('change', () => {
+            updateFormulaDisplay();
+            calculateAll();
+        });
+
+        document.getElementById('devPhase').addEventListener('change', () => {
+            updateFormulaDisplay();
+            calculateAll();
+        });
+
+        document.getElementById('taxRate').addEventListener('change', () => {
+            calculateAll();
+        });
+
+        document.getElementById('terminalGrowth').addEventListener('change', () => {
+            calculateAll();
+        });
+
+        document.getElementById('horizon').addEventListener('change', () => {
+            initProjectionInputTable();
+            calculateAll();
+        });
+    </script>
+</body>
+</html>
